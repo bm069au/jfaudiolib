@@ -23,7 +23,7 @@
  */
 
 #define WIN32_LEAN_AND_MEAN
-#define _WIN32_WINNT _WIN32_WINNT_WIN7
+#define _WIN32_WINNT _WIN32_WINNT_WIN8
 #define _WIN32_IE _WIN32_IE_WIN7
 
 #if defined(__MINGW32__)
@@ -268,7 +268,7 @@ int XAudio2Drv_PCM_Init(int * mixrate, int * numchannels, int * samplebits, void
         return XA2Err_Error;
     }
 
-    err = procXAudio2Create(&xaudio, 0, XAUDIO2_USE_DEFAULT_PROCESSOR);
+	err = procXAudio2Create(&xaudio, 0, XAUDIO2_DEFAULT_PROCESSOR);
     if (FAILED( err )) {
         TeardownXA2(err);
         ErrorCode = XA2Err_XAudio2Create;
